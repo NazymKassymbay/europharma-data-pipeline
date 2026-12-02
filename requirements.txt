@@ -1,0 +1,10 @@
+# Python 3.12 (Airflow 3.4 supports 3.11-3.13)
+# Install Airflow with the official constraints file:
+#   pip install "apache-airflow==3.4.0" --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-3.4.0/constraints-3.12.txt"
+apache-airflow==3.4.0
+playwright>=1.50      # dynamic scraping (Lecture 8); then run: playwright install chromium
+pandas>=2.2           # cleaning (Lectures 3, 4, 9)
+pandera>=0.20         # data validation schema (Lecture 9)
+matplotlib>=3.8       # charts (Lecture 5)
+seaborn>=0.13         # charts (Lecture 5)
+# Optional, separate environment (needs an older pandas): ydata-profiling -> docs/profiling.py

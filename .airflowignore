@@ -1,0 +1,9 @@
+.venv
+airflow_home
+src
+data
+sql
+logs
+docs
+report
+run_pipeline.py

@@ -1,0 +1,124 @@
+Airflow DAG europharma_pipeline - run manual__2026-12-02T11:17:44.938243+00:00
+
+===================== TASK: scrape_products  (attempt=1) =====================
+2026-12-02 11:17:47 UTC INFO    airflow.dag_processing.bundles.manager.DagBundlesManager: DAG bundles loaded: dags-folder
+2026-12-02 11:17:47 UTC INFO    airflow.dag_processing.dagbag.BundleDagBag: Filling up the DagBag from /Users/nazym/Documents/Data Collection and Preparation/final-project-europharma/airflow_dag.py
+2026-12-02 11:17:47 UTC INFO    task: Worker startup parse complete
+2026-12-02 11:17:48 UTC INFO    src.scraper: robots.txt checked: all 11 catalog paths are allowed
+2026-12-02 11:17:48 UTC INFO    src.scraper: Category 'analgetiki': opening https://europharma.kz/catalog/analgetiki
+2026-12-02 11:18:02 UTC INFO    src.scraper: Category 'analgetiki' page 1: 30 cards
+2026-12-02 11:18:16 UTC INFO    src.scraper: Category 'analgetiki' page 2: 30 cards
+2026-12-02 11:18:20 UTC INFO    src.scraper: Category 'analgetiki' page 3: 30 cards
+2026-12-02 11:18:20 UTC INFO    src.scraper: Category 'antibiotiki': opening https://europharma.kz/catalog/antibiotiki
+2026-12-02 11:18:21 UTC INFO    src.scraper: Category 'antibiotiki' page 1: 30 cards
+2026-12-02 11:18:24 UTC INFO    src.scraper: Category 'antibiotiki' page 2: 30 cards
+2026-12-02 11:18:27 UTC INFO    src.scraper: Category 'antibiotiki' page 3: 30 cards
+2026-12-02 11:18:27 UTC INFO    src.scraper: Category 'vitaminy-i-mineraly': opening https://europharma.kz/catalog/vitaminy-i-mineraly
+2026-12-02 11:18:29 UTC INFO    src.scraper: Category 'vitaminy-i-mineraly' page 1: 30 cards
+2026-12-02 11:18:32 UTC INFO    src.scraper: Category 'vitaminy-i-mineraly' page 2: 30 cards
+2026-12-02 11:18:34 UTC INFO    src.scraper: Category 'vitaminy-i-mineraly' page 3: 30 cards
+2026-12-02 11:18:34 UTC INFO    src.scraper: Category 'protivovirusnyye-preparaty': opening https://europharma.kz/catalog/protivovirusnyye-preparaty
+2026-12-02 11:18:36 UTC INFO    src.scraper: Category 'protivovirusnyye-preparaty' page 1: 30 cards
+2026-12-02 11:18:38 UTC INFO    src.scraper: Category 'protivovirusnyye-preparaty' page 2: 19 cards
+2026-12-02 11:18:39 UTC INFO    src.scraper: Category 'protivovirusnyye-preparaty': no more pages
+2026-12-02 11:18:39 UTC INFO    src.scraper: Category 'sredstva-ot-allergii': opening https://europharma.kz/catalog/sredstva-ot-allergii
+2026-12-02 11:18:41 UTC INFO    src.scraper: Category 'sredstva-ot-allergii' page 1: 30 cards
+2026-12-02 11:18:43 UTC INFO    src.scraper: Category 'sredstva-ot-allergii' page 2: 30 cards
+2026-12-02 11:18:46 UTC INFO    src.scraper: Category 'sredstva-ot-allergii' page 3: 4 cards
+2026-12-02 11:18:46 UTC INFO    src.scraper: Category 'protivokashlevyye-preparaty': opening https://europharma.kz/catalog/protivokashlevyye-preparaty
+2026-12-02 11:18:48 UTC INFO    src.scraper: Category 'protivokashlevyye-preparaty' page 1: 30 cards
+2026-12-02 11:18:52 UTC INFO    src.scraper: Category 'protivokashlevyye-preparaty' page 2: 30 cards
+2026-12-02 11:18:55 UTC INFO    src.scraper: Category 'protivokashlevyye-preparaty' page 3: 11 cards
+2026-12-02 11:18:55 UTC INFO    src.scraper: Category 'probiotiki-i-prebiotiki': opening https://europharma.kz/catalog/probiotiki-i-prebiotiki
+2026-12-02 11:18:56 UTC INFO    src.scraper: Category 'probiotiki-i-prebiotiki' page 1: 30 cards
+2026-12-02 11:18:58 UTC INFO    src.scraper: Category 'probiotiki-i-prebiotiki' page 2: 3 cards
+2026-12-02 11:19:00 UTC INFO    src.scraper: Category 'probiotiki-i-prebiotiki': no more pages
+2026-12-02 11:19:00 UTC INFO    src.scraper: Category 'lecenie-serdecno-sosudistyh-zabolevanij': opening https://europharma.kz/catalog/lecenie-serdecno-sosudistyh-zabolevanij
+2026-12-02 11:19:01 UTC INFO    src.scraper: Category 'lecenie-serdecno-sosudistyh-zabolevanij' page 1: 30 cards
+2026-12-02 11:19:03 UTC INFO    src.scraper: Category 'lecenie-serdecno-sosudistyh-zabolevanij' page 2: 30 cards
+2026-12-02 11:19:05 UTC INFO    src.scraper: Category 'lecenie-serdecno-sosudistyh-zabolevanij' page 3: 30 cards
+2026-12-02 11:19:05 UTC INFO    src.scraper: Category 'uhod-za-licom': opening https://europharma.kz/catalog/uhod-za-licom
+2026-12-02 11:19:07 UTC INFO    src.scraper: Category 'uhod-za-licom' page 1: 30 cards
+2026-12-02 11:19:09 UTC INFO    src.scraper: Category 'uhod-za-licom' page 2: 30 cards
+2026-12-02 11:19:11 UTC INFO    src.scraper: Category 'uhod-za-licom' page 3: 30 cards
+2026-12-02 11:19:11 UTC INFO    src.scraper: Category 'detskoye-pitaniye-i-kormleniye': opening https://europharma.kz/catalog/detskoye-pitaniye-i-kormleniye
+2026-12-02 11:19:12 UTC INFO    src.scraper: Category 'detskoye-pitaniye-i-kormleniye' page 1: 30 cards
+2026-12-02 11:19:15 UTC INFO    src.scraper: Category 'detskoye-pitaniye-i-kormleniye' page 2: 30 cards
+2026-12-02 11:19:17 UTC INFO    src.scraper: Category 'detskoye-pitaniye-i-kormleniye' page 3: 30 cards
+2026-12-02 11:19:17 UTC INFO    src.scraper: Category 'special-offers': opening https://europharma.kz/catalog?segment=special
+2026-12-02 11:19:18 UTC INFO    src.scraper: Category 'special-offers' page 1: 30 cards
+2026-12-02 11:19:20 UTC INFO    src.scraper: Category 'special-offers' page 2: 30 cards
+2026-12-02 11:19:22 UTC INFO    src.scraper: Category 'special-offers' page 3: 30 cards
+2026-12-02 11:19:23 UTC INFO    src.scraper: Network monitoring: 152 AJAX requests (19 pagination _pjax, 12 POST /sl)
+2026-12-02 11:19:23 UTC INFO    src.scraper: Scraping finished: {'raw_csv': '/Users/nazym/Documents/Data Collection and Preparation/final-project-europharma/data/raw_products.csv', 'raw_records': 847, 'categories_ok': 11, 'categories_failed': [], 'ajax_requests': 152, 'seconds': 95.0}
+2026-12-02 11:19:23 UTC INFO    europharma_dag: SCRAPE done: 847 raw records from 11 categories in 95.0s
+2026-12-02 11:19:23 UTC INFO    airflow.task.operators.airflow.providers.standard.decorators.python._PythonDecoratedOperator: Done. Returned value was: {'raw_csv': '/Users/nazym/Documents/Data Collection and Preparation/final-project-europharma/data/raw_products.csv', 'raw_records': 847, 'categories_ok': 11, 'categories_failed': [], 'ajax_requests': 152, 'seconds': 95.0}
+2026-12-02 11:19:23 UTC INFO    task: Pushing xcom
+
+===================== TASK: clean_products  (attempt=1) =====================
+2026-12-02 11:19:25 UTC INFO    airflow.dag_processing.bundles.manager.DagBundlesManager: DAG bundles loaded: dags-folder
+2026-12-02 11:19:25 UTC INFO    airflow.dag_processing.dagbag.BundleDagBag: Filling up the DagBag from /Users/nazym/Documents/Data Collection and Preparation/final-project-europharma/airflow_dag.py
+2026-12-02 11:19:25 UTC INFO    task: Worker startup parse complete
+2026-12-02 11:19:26 UTC INFO    src.cleaner: Loaded 847 rows x 14 columns from /Users/nazym/Documents/Data Collection and Preparation/final-project-europharma/data/raw_products.csv
+2026-12-02 11:19:26 UTC INFO    src.cleaner: Missing values per column (raw): {'manufacturer_raw': 34, 'price_raw': 6, 'old_price_raw': 727, 'discount_label': 727, 'promo_label': 727}
+2026-12-02 11:19:26 UTC INFO    src.cleaner: Duplicated product_id (raw): 15
+2026-12-02 11:19:26 UTC INFO    src.cleaner: Missing values handled: {'product_id': 0, 'name': 0, 'manufacturer': 34, 'price_kzt': 6, 'old_price_kzt': 727, 'promo_label': 727}
+2026-12-02 11:19:26 UTC INFO    src.cleaner: Removed 6 invalid rows (no id / name / price)
+2026-12-02 11:19:26 UTC INFO    src.cleaner: Removed 15 duplicate rows (same product in several categories)
+2026-12-02 11:19:26 UTC INFO    src.cleaner: Pandera validation passed: 16 rules checked on 826 rows
+2026-12-02 11:19:26 UTC INFO    src.cleaner: Cleaning finished: 847 -> 826 rows, saved to /Users/nazym/Documents/Data Collection and Preparation/final-project-europharma/data/clean_products.csv
+2026-12-02 11:19:26 UTC INFO    europharma_dag: CLEAN done: 847 raw -> 826 clean (invalid removed: 6, duplicates removed: 15)
+2026-12-02 11:19:26 UTC INFO    airflow.task.operators.airflow.providers.standard.decorators.python._PythonDecoratedOperator: Done. Returned value was: {'raw_records': 847, 'missing_before': {'product_id': 0, 'name': 0, 'manufacturer': 34, 'price_kzt': 6, 'old_price_kzt': 727, 'promo_label': 727}, 'invalid_removed': 6, 'duplicates_removed': 15, 'clean_records': 826, 'clean_csv': '/Users/nazym/Documents/Data Collection and Preparation/final-project-europharma/data/clean_products.csv'}
+2026-12-02 11:19:26 UTC INFO    task: Pushing xcom
+
+===================== TASK: load_to_sqlite  (attempt=1) =====================
+2026-12-02 11:19:28 UTC INFO    airflow.dag_processing.bundles.manager.DagBundlesManager: DAG bundles loaded: dags-folder
+2026-12-02 11:19:28 UTC INFO    airflow.dag_processing.dagbag.BundleDagBag: Filling up the DagBag from /Users/nazym/Documents/Data Collection and Preparation/final-project-europharma/airflow_dag.py
+2026-12-02 11:19:28 UTC INFO    task: Worker startup parse complete
+2026-12-02 11:19:29 UTC INFO    src.loader: Loading 826 clean rows from /Users/nazym/Documents/Data Collection and Preparation/final-project-europharma/data/clean_products.csv into /Users/nazym/Documents/Data Collection and Preparation/final-project-europharma/data/output.db
+2026-12-02 11:19:29 UTC INFO    src.loader: Metadata written to /Users/nazym/Documents/Data Collection and Preparation/final-project-europharma/data/metadata.json
+2026-12-02 11:19:29 UTC INFO    src.loader: Loading finished: {'db_path': '/Users/nazym/Documents/Data Collection and Preparation/final-project-europharma/data/output.db', 'rows_upserted': 826, 'new_products': 0, 'rows_in_products': 826, 'rows_in_categories': 11, 'rows_in_price_history': 826}
+2026-12-02 11:19:29 UTC INFO    europharma_dag: LOAD done: 826 rows upserted, 0 new, 826 rows now in table 'products'
+2026-12-02 11:19:29 UTC INFO    airflow.task.operators.airflow.providers.standard.decorators.python._PythonDecoratedOperator: Done. Returned value was: {'db_path': '/Users/nazym/Documents/Data Collection and Preparation/final-project-europharma/data/output.db', 'rows_upserted': 826, 'new_products': 0, 'rows_in_products': 826, 'rows_in_categories': 11, 'rows_in_price_history': 826}
+2026-12-02 11:19:29 UTC INFO    task: Pushing xcom
+
+===================== TASK: verify_database  (attempt=1) =====================
+2026-12-02 11:19:31 UTC INFO    airflow.dag_processing.bundles.manager.DagBundlesManager: DAG bundles loaded: dags-folder
+2026-12-02 11:19:31 UTC INFO    airflow.dag_processing.dagbag.BundleDagBag: Filling up the DagBag from /Users/nazym/Documents/Data Collection and Preparation/final-project-europharma/airflow_dag.py
+2026-12-02 11:19:31 UTC INFO    task: Worker startup parse complete
+2026-12-02 11:19:32 UTC INFO    src.loader: VERIFY products = 826
+2026-12-02 11:19:32 UTC INFO    src.loader: VERIFY duplicate_ids = 0
+2026-12-02 11:19:32 UTC INFO    src.loader: VERIFY null_prices = 0
+2026-12-02 11:19:32 UTC INFO    src.loader: VERIFY orphan_products = 0
+2026-12-02 11:19:32 UTC INFO    src.loader: VERIFY by_category = [['Лечение сердечно-сосудистых заболеваний', 90], ['Детское питание и кормление', 90], ['Витамины и минералы', 90], ['Антибиотики', 90], ['Анальгетики', 90], ['Уход за лицом', 89], ['Акционные товары', 75], ['Противокашлевые препараты', 66], ['Средства от аллергии', 64], ['Противовирусные препараты', 49], ['Пробиотики и пребиотики', 33]]
+2026-12-02 11:19:32 UTC INFO    src.loader: VERIFY discounted = 105
+2026-12-02 11:19:32 UTC INFO    src.loader: VERIFY runs = 3
+2026-12-02 11:19:32 UTC INFO    europharma_dag: VERIFY passed: 826 products, 0 duplicate ids, 3 pipeline runs recorded
+2026-12-02 11:19:32 UTC INFO    airflow.task.operators.airflow.providers.standard.decorators.python._PythonDecoratedOperator: Done. Returned value was: {'products': 826, 'duplicate_ids': 0, 'null_prices': 0, 'orphan_products': 0, 'discounted': 105, 'runs': 3}
+2026-12-02 11:19:32 UTC INFO    task: Pushing xcom
+
+===================== TASK: build_eda_report  (attempt=1) =====================
+2026-12-02 11:19:34 UTC INFO    airflow.dag_processing.bundles.manager.DagBundlesManager: DAG bundles loaded: dags-folder
+2026-12-02 11:19:34 UTC INFO    airflow.dag_processing.dagbag.BundleDagBag: Filling up the DagBag from /Users/nazym/Documents/Data Collection and Preparation/final-project-europharma/airflow_dag.py
+2026-12-02 11:19:34 UTC INFO    task: Worker startup parse complete
+2026-12-02 11:19:35 UTC INFO    src.eda: EDA on 826 products
+2026-12-02 11:19:35 UTC INFO    src.eda: Summary by category:
+                                         products  ...  prescription_share
+category_name                                      ...                    
+Анальгетики                                    90  ...                 0.5
+Антибиотики                                    90  ...                 0.8
+Витамины и минералы                            90  ...                 0.1
+Детское питание и кормление                    90  ...                 0.0
+Лечение сердечно-сосудистых заболеваний        90  ...                 0.7
+Уход за лицом                                  89  ...                 0.0
+Акционные товары                               75  ...                 0.0
+Противокашлевые препараты                      66  ...                 0.0
+Средства от аллергии                           64  ...                 0.6
+Противовирусные препараты                      49  ...                 0.1
+Пробиотики и пребиотики                        33  ...                 0.0
+
+[11 rows x 6 columns]
+2026-12-02 11:19:36 UTC INFO    src.eda: EDA files saved to /Users/nazym/Documents/Data Collection and Preparation/final-project-europharma/docs
+2026-12-02 11:19:36 UTC INFO    europharma_dag: EDA done for 826 products
+2026-12-02 11:19:36 UTC INFO    airflow.task.operators.airflow.providers.standard.decorators.python._PythonDecoratedOperator: Done. Returned value was: docs/
+2026-12-02 11:19:36 UTC INFO    task: Pushing xcom

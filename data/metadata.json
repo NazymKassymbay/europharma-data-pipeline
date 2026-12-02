@@ -1,0 +1,52 @@
+{
+  "title": "Europharma product catalog",
+  "description": "Products, prices and discounts scraped from the online pharmacy europharma.kz",
+  "authors": [
+    "Sailaukhan Yenglik",
+    "Kassymbay Nazym",
+    "Beisenova Dilnaz",
+    "Al-Farabikyzy Asylai"
+  ],
+  "source": "https://europharma.kz",
+  "collection_method": "Playwright (headless Chromium), catalog pages + AJAX pagination",
+  "collected_at": "2026-12-02 16:18:02",
+  "loaded_at": "2026-12-02T16:19:29",
+  "run_source": "airflow",
+  "records": 826,
+  "columns": {
+    "product_id": "int64",
+    "name": "str",
+    "manufacturer": "str",
+    "category_slug": "str",
+    "category_name": "str",
+    "category_count": "int64",
+    "price_kzt": "int64",
+    "old_price_kzt": "int64",
+    "discount_pct": "float64",
+    "is_discounted": "int64",
+    "promo_label": "str",
+    "is_prescription": "int64",
+    "dosage_form": "str",
+    "dosage_value": "float64",
+    "dosage_unit": "str",
+    "pack_size": "float64",
+    "price_per_unit_kzt": "float64",
+    "url": "str",
+    "image_url": "str",
+    "scraped_at": "str"
+  },
+  "lineage": [
+    "europharma.kz catalog pages",
+    "src/scraper.py -> data/raw_products.csv",
+    "src/cleaner.py (pandas + Pandera) -> data/clean_products.csv",
+    "src/loader.py (sqlite3) -> data/output.db"
+  ],
+  "database": {
+    "rows_upserted": 826,
+    "new_products": 0,
+    "rows_in_products": 826,
+    "rows_in_categories": 11,
+    "rows_in_price_history": 826
+  },
+  "license_note": "Public catalog data, collected for an educational project only"
+}
