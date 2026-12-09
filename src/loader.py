@@ -1,18 +1,3 @@
-"""
-STEP 3 - LOADING (Load)                       Lectures 10 and 13
-
-Reads data/clean_products.csv and stores it in the SQLite database
-data/output.db with the standard sqlite3 module.
-
-  * the schema is created from sql/create_tables.sql (CREATE TABLE IF NOT EXISTS)
-  * categories     -> parent table, products.category_slug is a FOREIGN KEY to it
-  * products       -> UPSERT: new product = INSERT, known product = UPDATE,
-                      so running the pipeline twice gives the same result (idempotent)
-  * price_history  -> one snapshot per product per day
-  * pipeline_runs  -> one audit row per run
-  * everything is one transaction: COMMIT if all steps worked, ROLLBACK otherwise
-  * data/metadata.json is written after the load (metadata / provenance / lineage)
-"""
 import json
 import logging
 import sqlite3
@@ -22,7 +7,7 @@ import pandas as pd
 
 try:
     from src import config
-except ImportError:        # pragma: no cover
+except ImportError:        
     import config
 
 log = logging.getLogger(__name__)
@@ -40,7 +25,7 @@ INSERT INTO categories (category_slug, category_name, url) VALUES (?, ?, ?)
 ON CONFLICT(category_slug) DO UPDATE SET category_name = excluded.category_name
 """
 
-# INSERT ... ON CONFLICT DO UPDATE = "upsert"; ? = placeholders (safe values)
+
 UPSERT_SQL = f"""
 INSERT INTO products ({", ".join(PRODUCT_COLUMNS)})
 VALUES ({", ".join("?" for _ in PRODUCT_COLUMNS)})
@@ -78,7 +63,7 @@ def load(clean_csv=None, db_path=None, source: str = "manual") -> dict:
     history = list(zip(df["product_id"].astype(int), snapshot,
                        df["price_kzt"].astype(int), df["old_price_kzt"].astype(int)))
 
-    conn = sqlite3.connect(db_path)          # creates the file if it does not exist
+    conn = sqlite3.connect(db_path)          
     try:
         conn.execute("PRAGMA foreign_keys = ON")
         conn.executescript(config.SCHEMA_SQL.read_text(encoding="utf-8"))
@@ -90,10 +75,10 @@ def load(clean_csv=None, db_path=None, source: str = "manual") -> dict:
         total = cur.execute("SELECT COUNT(*) FROM products").fetchone()[0]
         cur.execute("INSERT INTO pipeline_runs (source, clean_records, rows_in_table) VALUES (?, ?, ?)",
                     (source, len(df), total))
-        conn.commit()                        # all steps worked -> save everything
+        conn.commit()                        
         history_rows = cur.execute("SELECT COUNT(*) FROM price_history").fetchone()[0]
     except sqlite3.Error:
-        conn.rollback()                      # something failed -> undo the whole load
+        conn.rollback()                      
         log.exception("Load failed, transaction rolled back")
         raise
     finally:
