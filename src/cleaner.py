@@ -8,13 +8,12 @@ from pandera.pandas import Check, Column, DataFrameSchema
 
 try:
     from src import config
-except ImportError:        # pragma: no cover
+except ImportError:        
     import config
 
 log = logging.getLogger(__name__)
 
-# Keyword (in Russian product name) -> normalized dosage form.
-# Order matters: the first match wins.
+
 DOSAGE_FORMS = [
     (r"табл|таб\.|\bтаб\b|драже", "tablet"),
     (r"капс", "capsule"),
@@ -40,9 +39,9 @@ DOSAGE_FORMS = [
 def normalize_text(series: pd.Series) -> pd.Series:
     """Unify whitespace and quotes in a text column."""
     return (series.astype("string")
-                  .str.replace(" ", " ", regex=False)     # non-breaking space
-                  .str.replace(r"[«»\"“”]", "", regex=True)    # quotes
-                  .str.replace(r"\s+", " ", regex=True)        # many spaces -> one
+                  .str.replace(" ", " ", regex=False)     
+                  .str.replace(r"[«»\"“”]", "", regex=True)    
+                  .str.replace(r"\s+", " ", regex=True)        
                   .str.strip()
                   .replace("", pd.NA))
 
@@ -55,14 +54,14 @@ def parse_money(series: pd.Series) -> pd.Series:
 
 def extract_pack_size(name: str):
     """'Нимесулид 100 мг № 20 табл' -> 20 (number of units in the package)."""
-    # "N" / "No" only as a separate word: "Peachy Keen 0м+" is not "N 0"
+   
     m = re.search(r"(?:№|\bNo?\.?)\s*(\d+)", name or "", flags=re.IGNORECASE)
     return int(m.group(1)) if m else np.nan
 
 
 def extract_dosage(name: str):
     """'Кетонал 50 мг № 25 капс' -> (50.0, 'mg'); handles 'мг', 'г', 'мл', 'МЕ'."""
-    # "10 000мкг" -> thousands written with a space, "1,5 гр" -> decimal comma
+    
     m = re.search(r"(\d{1,3}(?: \d{3})+|\d+(?:[.,]\d+)?)\s*(мг|мкг|гр|г|мл|МЕ|ME)\b", name or "",
                   flags=re.IGNORECASE)
     if not m:
@@ -81,7 +80,7 @@ def detect_form(name: str) -> str:
     return "other"
 
 
-# Pandera schema = formal rules the clean data must follow (Lecture 9)
+
 SCHEMA = DataFrameSchema(
     {
         "product_id":     Column(int, Check.greater_than(0), unique=True),
@@ -101,7 +100,7 @@ SCHEMA = DataFrameSchema(
         "scraped_at":     Column(pa.DateTime),
     },
     checks=[
-        # cross-column check: a discount can only make the price lower
+        
         Check(lambda d: d["old_price_kzt"] >= d["price_kzt"], element_wise=False,
               error="old price must be >= current price"),
     ],
@@ -123,54 +122,52 @@ def clean(raw_csv=None, out_csv=None) -> dict:
     df = pd.read_csv(raw_csv, dtype=str)
     stats = {"raw_records": len(df)}
 
-    # 0. Profiling: look at the data before changing it -----------------------
+    
     log.info("Loaded %d rows x %d columns from %s", df.shape[0], df.shape[1], raw_csv)
     missing = df.isna().sum()
     log.info("Missing values per column (raw): %s", missing[missing > 0].to_dict())
     log.info("Duplicated product_id (raw): %d", df.duplicated(subset=["product_id"]).sum())
 
-    # 1. String cleaning ------------------------------------------------------
+   
     for col in ["name", "manufacturer_raw", "category_name", "promo_label"]:
         df[col] = normalize_text(df[col])
     df["manufacturer"] = (df["manufacturer_raw"]
                           .str.replace(r"^Производитель:\s*", "", regex=True)
                           .str.strip())
 
-    # 2. Type conversion (invalid values become NaN instead of an error) ------
+    
     df["product_id"] = pd.to_numeric(df["product_id"], errors="coerce").astype("Int64")
     df["price_kzt"] = parse_money(df["price_raw"])
     df["old_price_kzt"] = parse_money(df["old_price_raw"])
     df["is_prescription"] = pd.to_numeric(df["is_prescription"], errors="coerce").fillna(0).astype(int)
     df["scraped_at"] = pd.to_datetime(df["scraped_at"], errors="coerce")
 
-    # 3. Missing values -------------------------------------------------------
+    
     stats["missing_before"] = {c: int(df[c].isna().sum()) for c in
                                ["product_id", "name", "manufacturer", "price_kzt",
                                 "old_price_kzt", "promo_label"]}
     no_old = df["old_price_kzt"].isna()
-    df["is_discounted"] = (~no_old).astype(int)                          # Flag
-    df["old_price_kzt"] = df["old_price_kzt"].fillna(df["price_kzt"])    # Impute: no discount -> same price
-    df["manufacturer"] = df["manufacturer"].fillna("Unknown")            # Impute: constant value
-    df["promo_label"] = df["promo_label"].fillna("none")                 # Impute: constant value
+    df["is_discounted"] = (~no_old).astype(int)                          
+    df["old_price_kzt"] = df["old_price_kzt"].fillna(df["price_kzt"])    
+    df["manufacturer"] = df["manufacturer"].fillna("Unknown")            
+    df["promo_label"] = df["promo_label"].fillna("none")                 
     log.info("Missing values handled: %s", stats["missing_before"])
 
-    # 4. Invalid rows ---------------------------------------------------------
+   
     before = len(df)
     df = df.dropna(subset=["product_id", "name", "price_kzt"])
     df = df[df["price_kzt"] > 0]
     stats["invalid_removed"] = before - len(df)
     log.info("Removed %d invalid rows (no id / name / price)", stats["invalid_removed"])
 
-    # 5. Duplicates -----------------------------------------------------------
-    # The same product is listed in its own category AND in "special offers".
-    # Before dropping we count in how many categories each product appeared.
+    
     df["category_count"] = df.groupby("product_id")["category_slug"].transform("nunique")
     stats["duplicates_removed"] = int(df.duplicated(subset=["product_id"]).sum())
     df = df.drop_duplicates(subset=["product_id"], keep="first")
     log.info("Removed %d duplicate rows (same product in several categories)",
              stats["duplicates_removed"])
 
-    # 6. Feature extraction with regex ----------------------------------------
+   
     df["pack_size"] = df["name"].apply(extract_pack_size).astype("Int64")
     dosage = df["name"].apply(extract_dosage)
     df["dosage_value"] = dosage.str[0].astype(float)
@@ -180,14 +177,14 @@ def clean(raw_csv=None, out_csv=None) -> dict:
                           / df["old_price_kzt"]).round(1).astype(float)
     df["price_per_unit_kzt"] = (df["price_kzt"] / df["pack_size"]).round(1).astype(float)
 
-    # final types: no missing values left -> plain int64; repeated labels -> category
+    
     for col in ["product_id", "price_kzt", "old_price_kzt", "category_count"]:
         df[col] = df[col].astype("int64")
     for col in ["category_slug", "dosage_form"]:
         df[col] = df[col].astype("category")
     df = df[COLUMNS].sort_values("product_id").reset_index(drop=True)
 
-    # 7. Validation with Pandera (lazy=True -> collect ALL errors) ---------------
+    
     try:
         df = SCHEMA.validate(df, lazy=True)
     except pa.errors.SchemaErrors as exc:
