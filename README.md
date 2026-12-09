@@ -3,6 +3,8 @@
 **Course:** Data Collection and Preparation (instructor Dina Koishiyeva)  
 **Team:** Sailaukhan Yenglik (24B031989), Kassymbay Nazym (24B032147), Beisenova Dilnaz (24B031699), Al-Farabikyzy Asylai (23B030330)  
 **Website:** <https://europharma.kz> - online pharmacy "Europharma" (Kazakhstan)
+**Lecture time:** Wednesday, 16:00-18:00
+
 
 A mini data pipeline "from website to database":
 
