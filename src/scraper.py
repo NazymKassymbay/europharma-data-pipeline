@@ -66,6 +66,13 @@ def category_path(slug: str) -> str:
     return config.CATEGORY_PATHS.get(slug, f"/catalog/{slug}")
 
 
+def category_url(slug: str) -> str:
+    """Full URL with a stable sort order, e.g. .../catalog/analgetiki?sort=name"""
+    path = category_path(slug)
+    separator = "&" if "?" in path else "?"
+    return f"{config.BASE_URL}{path}{separator}sort={config.CATALOG_SORT}"
+
+
 def text_or_none(card, selector):
     """Lecture 7: check that the element exists before reading its text."""
     element = card.locator(selector)
@@ -133,7 +140,7 @@ def go_to_next_page(page) -> bool:
 
 def scrape_category(page, slug: str, max_pages: int) -> list[dict]:
     """Scrape up to `max_pages` pages of one catalog category."""
-    url = config.BASE_URL + category_path(slug)
+    url = category_url(slug)
     log.info("Category '%s': opening %s", slug, url)
     open_with_retries(page, url)
     wait_for_js_cards(page)

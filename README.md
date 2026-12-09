@@ -29,6 +29,9 @@ categories (`/catalog/<category>`), 30 products per page.
 | Pagination ("Вперед") | only page 1 | AJAX/PJAX: `GET ?page=2&_pjax=#pjax-catalog__content`; JavaScript replaces only the product list, the page is not reloaded |
 | Product cards | no class `sl-item--loaded` | JavaScript sends `POST /sl` and marks every card `sl-item--loaded` |
 
+The catalog is opened sorted by name (`?sort=name`): with the default order the site shows
+some products on two pages (in Dec 2026 only 62 of 90 cards on 3 pages were unique).
+
 The scraper starts headless Chromium, waits for the elements, **clicks** the
 pagination button and waits until the product list changes. Network monitoring
 (`page.on("response")`) logs the AJAX requests as proof: in one run we saw
@@ -168,7 +171,8 @@ Process from Lecture 9: **profiling → cleaning → validation**.
 | Validation (Pandera) | 15 column rules + 1 cross-column rule (`old_price ≥ price`), `lazy=True`; failures are saved to `data/validation_errors.csv` and stop the pipeline; at least **200** rows |
 | Profiling report | `docs/profile_report.html` (ydata-profiling) |
 
-Pandera already caught a real bug during development: `"Natrol Биотин 10 000мкг"` was
+Pandera caught two real bugs: `"Peachy Keen 0м+"` was parsed as pack size `N 0` (fixed: `N` must be a
+separate word), and `"Natrol Биотин 10 000мкг"` was
 parsed as dosage `0` because of the space in the number; the regex was fixed.
 
 ---

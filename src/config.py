@@ -45,6 +45,11 @@ CATEGORY_FALLBACK_NAMES = {
     "special-offers": "Акционные товары",
 }
 
+# Sort order of the catalog. The default order repeats some products on
+# several pages (in Dec 2026 only 62 of 90 cards on 3 pages were unique);
+# sorting by name gives a stable order without repeats.
+CATALOG_SORT = "name"
+
 # How many catalog pages (30 products each) to read per category.
 MAX_PAGES_PER_CATEGORY = 3
 

@@ -9,10 +9,10 @@
   ],
   "source": "https://europharma.kz",
   "collection_method": "Playwright (headless Chromium), catalog pages + AJAX pagination",
-  "collected_at": "2026-12-02 16:18:02",
-  "loaded_at": "2026-12-02T16:19:29",
+  "collected_at": "2026-12-09 23:20:57",
+  "loaded_at": "2026-12-09T23:42:46",
   "run_source": "airflow",
-  "records": 826,
+  "records": 822,
   "columns": {
     "product_id": "int64",
     "name": "str",
@@ -42,11 +42,11 @@
     "src/loader.py (sqlite3) -> data/output.db"
   ],
   "database": {
-    "rows_upserted": 826,
-    "new_products": 0,
-    "rows_in_products": 826,
+    "rows_upserted": 822,
+    "new_products": 176,
+    "rows_in_products": 1248,
     "rows_in_categories": 11,
-    "rows_in_price_history": 826
+    "rows_in_price_history": 2691
   },
   "license_note": "Public catalog data, collected for an educational project only"
 }

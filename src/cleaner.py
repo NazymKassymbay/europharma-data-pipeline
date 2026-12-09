@@ -80,7 +80,8 @@ def parse_money(series: pd.Series) -> pd.Series:
 
 def extract_pack_size(name: str):
     """'Нимесулид 100 мг № 20 табл' -> 20 (number of units in the package)."""
-    m = re.search(r"(?:№|N|No)\s*(\d+)", name or "", flags=re.IGNORECASE)
+    # "N" / "No" only as a separate word: "Peachy Keen 0м+" is not "N 0"
+    m = re.search(r"(?:№|\bNo?\.?)\s*(\d+)", name or "", flags=re.IGNORECASE)
     return int(m.group(1)) if m else np.nan
 
 
