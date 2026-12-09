@@ -1,28 +1,3 @@
-"""
-STEP 2 - CLEANING, PREPROCESSING & VALIDATION (Transform)      Lecture 9
-
-Reads data/raw_products.csv, cleans it with pandas, validates it with a
-Pandera schema and writes data/clean_products.csv.
-
-Data quality process from the lecture: Profiling -> Cleaning -> Validation.
-
-  0. Profiling           - shape, df.isna().sum(), df.duplicated().sum()
-  1. String cleaning     - .str.strip(), regex: extra / non-breaking spaces,
-                           quotes, "Производитель:" prefix
-  2. Type conversion     - "1 480 ₸" -> 1480 (int) with pd.to_numeric(errors="coerce"),
-                           "20%" -> 20, scraped_at -> datetime, categories -> category
-  3. Missing values      - Flag:    no old price -> is_discounted = 0
-                           Impute:  old_price = price, manufacturer -> "Unknown",
-                                    promo_label -> "none" (constant value)
-                           Preserve: pack size / dosage not written in the name -> NaN
-  4. Invalid rows        - no id, no name or price <= 0 -> dropped
-  5. Duplicates          - same product in several categories ->
-                           drop_duplicates(subset=["product_id"], keep="first")
-  6. Feature extraction  - regex on the name: pack size (№ 20), dosage (100 мг),
-                           dosage form (tablet / syrup / ...), discount %
-  7. Validation          - Pandera DataFrameSchema (types, ranges, unique ids,
-                           cross-column check old_price >= price) + at least 200 rows
-"""
 import logging
 import re
 
